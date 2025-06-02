@@ -62,15 +62,16 @@ MovieList::MovieList() {
         }
 
 
-Movie MovieList::search(const std::string& title) {
-    for (auto& movie : movieList) {
-        if (movie.title == title) {
-            return movie;
+Movie MovieList::search(const string& title) {
+    for (int i = 0; i < movieList.size(); i++) {
+        if (movieList[i].title == title) {
+            return movieList[i];
         }
     }
-    return Movie{};
+    Movie m;
+    m.title = "";
+    return m;
 }
-
 vector<Movie>& MovieList::getList() {
     return movieList;
 }
