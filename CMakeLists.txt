@@ -15,6 +15,7 @@ ADD_EXECUTABLE(main
     src/MovieSort.cpp
     src/user.cpp
 )
+
 INCLUDE_DIRECTORIES(header)
 
 ADD_SUBDIRECTORY(test)
