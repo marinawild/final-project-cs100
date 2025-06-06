@@ -11,6 +11,7 @@ ADD_EXECUTABLE(tests
     sortingTests.cpp
     dateTests.cpp
     filterTests.cpp
+    movieTests.cpp
     ../src/Date.cpp
     ../src/movieList.cpp
     ../src/movieManager.cpp

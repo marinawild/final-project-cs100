@@ -98,7 +98,8 @@ void MovieList::Print() {
          << "------------------------------------------------------------"
          << "------------------------------------------------------------" << endl;
     
-    for(int i = 0; i < 10; i++) {
+    int moviePrintCount = std::min(10, static_cast<int>(tempList.size()));
+    for(int i = 0; i < moviePrintCount; i++) {
         cout << tempList[i].FormattedDetails() << endl;
     }
 }
