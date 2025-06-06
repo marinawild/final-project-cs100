@@ -17,7 +17,8 @@ Our dataset is based on a kaggle dataset consisting of around 4600 movies, which
 >    We also used unit tests through Google Tests, Continuous Integration through Github Actions and Valgrind Memcheck to ensure our program functions as expected.
 > 
 ### Navigation Diagram
-![User diagram](https://github.com/user-attachments/assets/1468d51e-078b-4d9a-8c01-394f27277894)
+![User diagram (1)](https://github.com/user-attachments/assets/96d528b8-61c2-4e3c-9ddb-36886bd7a561)
+
 
 ### Screen Layouts
 ![image](https://github.com/user-attachments/assets/c3512c08-0396-43ea-a75b-a13049a981ca)
@@ -34,7 +35,7 @@ Our dataset is based on a kaggle dataset consisting of around 4600 movies, which
  > ## Phase III
  > 
 ## Updated Class Diagram
-![image](https://github.com/user-attachments/assets/3dda0c48-7522-47c3-a238-986b79a218ed)
+![UML CS100 drawio](https://github.com/user-attachments/assets/f9350c3e-ae33-4e05-8089-0eb8815836fc)
 
 >
 > One of the SOLID principles that we applied to our UML diagram was the single responsibility principle. We noticed that in our diagram, the MovieLis class was handling multiple responsibilities. Originally, we created the MovieList class to store a movie database, but we also had the class implement filtering, sorting, resetting, and searching functions. This shows a clear violation since it insinuates that the MovieList class had more than one reason to change. So, what we did to fix this violation was to create another class called the MovieManager class. The responsibility of this new class is to handle all of the functions such as sort, filter, reset, and search. This makes sure that MovieList only holds movie data while MovieManager handles the operations. These changes helped us focus on how to make a code that was not only more readable but also modular. So, by performing these changes, we not only have each class focusing on one task/responsibility but it also makes it much more simpler. 
@@ -53,6 +54,7 @@ Our dataset is based on a kaggle dataset consisting of around 4600 movies, which
  
  ## Screenshots
 ![image](https://github.com/user-attachments/assets/ec0e3586-5e31-4343-aa75-a2c5e319f816)
+![image](https://github.com/user-attachments/assets/aa99dd06-173d-4ff3-be0e-396b20ffbc31)
 ![image](https://github.com/user-attachments/assets/3a9f412f-4fc8-49a8-a94a-459eb815dd3a)
 ![image](https://github.com/user-attachments/assets/101822f2-1289-4189-93bc-b4e9e8024692)
 ![image](https://github.com/user-attachments/assets/cf729f1a-2112-49c7-a740-872585388c3a)
@@ -61,7 +63,59 @@ Our dataset is based on a kaggle dataset consisting of around 4600 movies, which
 ![image](https://github.com/user-attachments/assets/8648c332-9948-4aa9-a910-c87404bdfb7b)
 ![image](https://github.com/user-attachments/assets/00189032-f852-4a46-88fe-0d93b89e7412)
  ## Installation/Usage
- > Instructions on installing and running your application
+   ### REQUIREMENTS
+   * Before you run and interact with the program you have to make sure you have the following:
+      * Visual Studie Code/VsCode
+        > Link: https://code.visualstudio.com/download
+      * C++ extension for VsCode
+        > Can be installed from Vscode.
+        >    * Steps:
+        >      1. Launch VsCode
+        >      2. Open the extension tool by pressing on the extension icon that is on the left side of your screen or by using the keyboard shortcut: **Ctrl+Shift+X**
+               3. Find the C++ extension published by Microsoft and install it.
+      * A C++ compiler
+      * Access to GitHub
+        
+  ### INSTALLATION INSTRUCTIONS
+   * Clone the repository by using the following command on either the VsCode or computer CMD:
+      > * How to open a terminal:
+      >   * Shortcut: **Ctrl + (backtick)** for windows and **Cmd + (backtick)** for macOS
+      >   * Hover your cursor over the view on the very top and then select terminal, from there click on new terminal
+      > * Command:
+      >   * git clone (HTTPS link)
+      >   * Can be found in the green **code<>** tab that hovers close to the *About* on the front page
+
+  * Open the folder in VsCode
+    > * Select File -> Open Folder and then choose the directory
+    > * If you haven’t already installed the necessary tools or compilers, VsCode will prompt you to install what is needed once you open one of .cpp files.
+
+### USAGE INSTRUCTIONS
+ * Build the program inVsCode terminal by doing the following:
+   >  * Build the program in VsCode terminal by doing the following:
+   >    *  cmake .
+   >    *  make
+ * Run the executable in the terminal by calling:
+   > * ./bin/main
+  * The moment the program runs you will be met with the following:
+
+![Screenshot 2025-06-05 235010](https://github.com/user-attachments/assets/bb32f53b-e1d8-4ece-b431-d85985eae73f)
+    
+     Input your desired username
+     
+  * Once you type your username you will be shown the following menu:
+    
+![Screenshot 2025-06-05 234903](https://github.com/user-attachments/assets/5b8d7eb4-a6cf-4a4d-ad04-5055041581c7)
+
+    From there, type the number associated with each option.
+    For example: When you type '1' you will be shown:
+    
+ ![Screenshot 2025-06-05 235313](https://github.com/user-attachments/assets/4b37d923-f470-48fb-be0d-0307c5a20cbe)
+ 
+    Type the letter associated with each filtering option
+
+* So, in this program, you, as the user, will be able to do many things such as filter and sort your movies, get recommendations based off a movie that you input once prompted, manage your lists, rank and review movies, etc...
+
+
  ## Testing
  > Our project was tested and validated using unit tests and continuous integration, which includes a passing status badge at the top of the READ.me file. We wrote the unit tests using Google Tests and through this we were able to verify the functionaity of our program. We used the tests to determine whether our program was providing us with expected results. We set up continuous integration through Github Actions and through this we were able to automate the build and determine whether our program is passing everytime we merge a pull request to main or pull from main. Lastly, we used Valgrind memcheck to determine whether or not we had any memory leaks or other memory access related issues and we ultimately found that there were none.
  

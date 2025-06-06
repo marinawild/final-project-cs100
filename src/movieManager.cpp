@@ -265,6 +265,7 @@ void MovieManager::WatchedMenu(User &user, MovieList &movies){
 				break;
 			case 'c':
 				cout << "Enter the name of the Movie you'd like to remove: ";
+				cin.ignore();
 				getline(cin, movieName);
 				user.RemoveMovie(movieName, 1);
 				break;

@@ -5,6 +5,7 @@
 #include "../header/MovieManager.h"
 #include "../header/User.h"
 #include "../header/Date.h"
+#include "../header/Recommendation.h"
 
 #include <algorithm>
 #include <iostream>
@@ -42,6 +43,98 @@ TEST(UsernameTests, testUserWithNumbers){
 	User user("Samantha100", movies);
 	EXPECT_EQ(user.getUsername(), "Samantha100");
 }
+
+TEST(RemoveMovieTests, testEmptyList) {
+    MovieList movies;
+    User user("avasi015", movies);
+    testing::internal::CaptureStdout();
+    user.RemoveMovie("Avatar", 1);
+    std::string output = testing::internal::GetCapturedStdout();
+    EXPECT_NE(output.find("was not found"), std::string::npos);
+}
+
+TEST(RemoveMovieTests, removeMovieNotInTheList) {
+    MovieList movies;
+    User user("avasi015", movies);
+    testing::internal::CaptureStdout();
+    string movie = "Inception";
+    user.AddMovie(movie, 1);
+    user.RemoveMovie("Avatar", 1);
+    std::string output = testing::internal::GetCapturedStdout();
+    EXPECT_NE(output.find("was not found"), std::string::npos);
+}
+
+TEST(RemoveMovieTests, removeMovieNotInTheListLong) {
+    MovieList movies;
+    User user("avasi015", movies);
+    testing::internal::CaptureStdout();
+    string movie1 = "Inception";
+    user.AddMovie(movie1, 1);
+    movie1 = "Avatar";
+    user.AddMovie(movie1, 1);
+    movie1 = "Titanic";
+    user.AddMovie(movie1, 1);
+    user.RemoveMovie("Gladiator", 1);
+    std::string output = testing::internal::GetCapturedStdout();
+    EXPECT_NE(output.find("was not found"), std::string::npos);
+}
+
+TEST(RemoveMovieTests, removeMovieWrongTypeList) {
+    MovieList movies;
+    User user("avasi015", movies);
+    testing::internal::CaptureStdout();
+    string movie = "Inception";
+    user.AddMovie(movie, 1);
+    user.RemoveMovie("Avatar", 0);
+    std::string output = testing::internal::GetCapturedStdout();
+    EXPECT_NE(output.find("List type not found."), std::string::npos);
+}
+
+TEST(RemoveMovieTests, removeFromAlreadyWatched) {
+    MovieList movies;
+    User user("avasi015", movies);
+    testing::internal::CaptureStdout();
+    string movie1 = "Inception";
+    user.AddMovie(movie1, 1);
+    movie1 = "Avatar";
+    user.AddMovie(movie1, 1);
+    movie1 = "Titanic";
+    user.AddMovie(movie1, 1);
+    user.RemoveMovie("Avatar", 1);
+    std::string output = testing::internal::GetCapturedStdout();
+    EXPECT_NE(output.find("Movie Avatar was removed from Already Watched list."), std::string::npos);
+}
+
+TEST(RemoveMovieTests, removeFromFavorites) {
+    MovieList movies;
+    User user("avasi015", movies);
+    testing::internal::CaptureStdout();
+    string movie1 = "Inception";
+    user.AddMovie(movie1, 2);
+    movie1 = "Avatar";
+    user.AddMovie(movie1, 2);
+    movie1 = "Titanic";
+    user.AddMovie(movie1, 2);
+    user.RemoveMovie("Inception", 2);
+    std::string output = testing::internal::GetCapturedStdout();
+    EXPECT_NE(output.find("Movie Inception was removed from Favorites list."), std::string::npos);
+}
+
+TEST(RemoveMovieTests, removeFromWatchLater) {
+    MovieList movies;
+    User user("avasi015", movies);
+    testing::internal::CaptureStdout();
+    string movie1 = "Inception";
+    user.AddMovie(movie1, 3);
+    movie1 = "Avatar";
+    user.AddMovie(movie1, 3);
+    movie1 = "Titanic";
+    user.AddMovie(movie1, 3);
+    user.RemoveMovie("Titanic", 3);
+    std::string output = testing::internal::GetCapturedStdout();
+    EXPECT_NE(output.find("Movie Titanic was removed from Watch Later list."), std::string::npos);
+}
+
 // Rate movie test case
 TEST(UserTest, RatingMovie) {
   MovieList movieList;
@@ -238,7 +331,176 @@ TEST(AddMovieTests, AddMultipleMovies){
 //     MovieManager manager(movies);
 //     manager.Reset();  
 // 	vector<Movie> temp = manager.getTempList();
+	//ASSERT_EQ(temp.size(), 1);
+//    EXPECT_EQ(temp[0].title, "Interstellar");
+ //   EXPECT_EQ(temp[0].director, "Christopher Nolan");
+//}
+
+TEST(getMovieListTests, getFullDataset) {
+    MovieList list;
+    EXPECT_FALSE(list.getMovieList().empty());
+}
+
+TEST(getMovieListTests, getEmptyList) {
+    MovieList list;
+    list.getMovieList().clear();
+    EXPECT_TRUE(list.getMovieList().empty());
+}
+
+TEST(getMovieTests, containsSpecificMovie) {
+    MovieList list;
+    auto& movies = list.getMovieList();
+    bool found = false;
+    for (const auto& m : movies) {
+        if (m.title == "Inception") {
+            found = true;
+            break;
+        }
+    }
+    EXPECT_TRUE(found);
+}
+
+
+TEST(RecommendationTests, recommendationForMovieNotInList) {
+    MovieList list;
+    Recommendation rec(list);
+
+    testing::internal::CaptureStdout();
+    vector<Movie> results = rec.getRecommendation("Sinners");
+    string output = testing::internal::GetCapturedStdout();
+
+    EXPECT_TRUE(results.empty());
+    EXPECT_NE(output.find("Movie not found."), std::string::npos);
+}
+
+TEST(RecommendationTests, recommendationWithNoMatches) {
+    MovieList list;
+    list.getMovieList().clear();
+
     
+    for (int i = 0; i < 3; ++i) {
+        Movie unrelated;
+        unrelated.title = "OtherMovie" + std::to_string(i);
+        unrelated.genre = "Comedy";
+        unrelated.cast = "Leonardo Di Caprio";
+        unrelated.director = "Martin Scorcese";
+        list.getMovieList().push_back(unrelated);
+    }
+
+    Recommendation rec(list);
+    Movie notmatched;
+    notmatched.title = "Avatar";
+    notmatched.genre = "Action";
+    notmatched.cast = "Zoe Saldana";
+    notmatched.director = "James Cameron";
+    list.getMovieList().push_back(notmatched);
+    vector<Movie> results = rec.getRecommendation("Avatar");
+
+     EXPECT_TRUE(results.empty());
+}
+
+TEST(RecommendationTests, recommendationWithSharedGenre) {
+
+    MovieList list;
+    Recommendation rec(list);
+
+    Movie base;
+    base.title = "The Matrix";
+    base.genre = "Scince Fiction";
+    base.cast = "Keanu Reeves";
+    base.director = "Wachowski";
+    list.getMovieList().push_back(base);
+
+
+    std::vector<Movie> results = rec.getRecommendation("The Matrix");
+
+    EXPECT_FALSE(results.empty());
+    for(int i = 0; i < 10; i++) {
+        EXPECT_NE(results[i].genre.find("Science Fiction"), std::string::npos);
+    }
+}
+
+TEST(RecommendationTests, recommendationWithSharedDirector) {
+
+    MovieList list;
+    Recommendation rec(list);
+
+    Movie base;
+    base.title = "Avatar";
+    base.genre = "Action";
+    base.cast = "Zoe Saldana";
+    base.director = "James Cameron";
+    list.getMovieList().push_back(base);
+
+
+    std::vector<Movie> results = rec.getRecommendation("Avatar");
+
+    EXPECT_FALSE(results.empty());
+    for(int i = 0; i < 10; i++) {
+        EXPECT_TRUE(results[i].director.find("Cameron") != std::string::npos ||
+            results[i].genre.find("Action") != std::string::npos);
+    }
+}
+
+TEST(RecommendationTests, recommendationWithSharedActor) {
+
+    MovieList list;
+    Recommendation rec(list);
+
+    Movie base;
+    base.title = "Titanic";
+    base.genre = "Romance";
+    base.cast = "Leonardo Di Caprio";
+    base.director = "James Cameron";
+    list.getMovieList().push_back(base);
+
+
+    std::vector<Movie> results = rec.getRecommendation("Titanic");
+
+    EXPECT_FALSE(results.empty());
+    for(int i = 0; i < 10; i++) {
+        EXPECT_TRUE(results[i].cast.find("Di Caprio") != std::string::npos ||
+            results[i].genre.find("Romance") != std::string::npos || results[i].director.find("Cameron") != std::string::npos);
+    }
+}
+
+
+TEST(RecommendationTests, recommendationsSortedByDirector) {
+    MovieList list;
+    list.getMovieList().clear();
+
+    Movie base;
+    base.title = "Interstellar";
+    base.genre = "Scince Fiction";
+    base.cast = "Matthew McConaughey";
+    base.director = "Christopher Nolan";
+    list.getMovieList().push_back(base);
+
+    std::vector<std::string> directors = {
+        "Zack Snyder", "David Fincher", "Alfonso Cuarón", "Stanley Kubrick", "Ridley Scott"
+    };
+
+    for (int i = 0; i < directors.size(); ++i) {
+        Movie rec;
+        rec.title = "Movie" + std::to_string(i);
+        rec.genre = "Scince Fiction";
+        rec.cast = "Someone Else";
+        rec.director = directors[i];
+        list.getMovieList().push_back(rec);
+    }
+
+    Recommendation rec(list);
+    std::vector<Movie> results = rec.getRecommendation("Interstellar");
+
+    for (size_t i = 1; i < results.size(); ++i) {
+        EXPECT_LE(results[i - 1].director, results[i].director);
+    }
+}
+int main(int argc, char **argv) {
+    ::testing::InitGoogleTest(&argc, argv);
+    return RUN_ALL_TESTS();
+}
+
 // 	ASSERT_EQ(temp.size(), 1);
 //     EXPECT_EQ(temp[0].title, "Interstellar");
 //     EXPECT_EQ(temp[0].director, "Christopher Nolan");
