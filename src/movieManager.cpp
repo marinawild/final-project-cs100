@@ -101,7 +101,7 @@ void MovieManager::SortMenu(MovieList &movies){
 	char choice = 'z';
 		while(choice != 'g'){
 			cout << "---------------------------" << endl;
-			cout << "	    SORT MOVIES BY      " << endl;
+			cout << "      SORT MOVIES BY      " << endl;
 			cout << "---------------------------" << endl;
 			cout << "   [a] Title" << endl;
 			cout << "   [b] Genre" << endl;
