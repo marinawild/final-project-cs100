@@ -73,11 +73,11 @@ void User::RemoveMovie(string name, int typeList) {
             break;
             
             case 2:
-            cout << "Movie " << name << "was removed from Favorites list." << endl;
+            cout << "Movie " << name << " was removed from Favorites list." << endl;
             break;
 
             case 3:
-            cout << "Movie " << name << "was removed from Watch Later list." << endl;
+            cout << "Movie " << name << " was removed from Watch Later list." << endl;
             break;
         }
     }
